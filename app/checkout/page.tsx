@@ -1,17 +1,20 @@
 'use client';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, Suspense, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { formatPrice, frontAsset } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
 type Customer = { name: string; email: string; address: string };
-export default function CheckoutPage() {
-  const cart = useStore((s) => s.cart), products = useStore((s) => s.products), directKey = useStore((s) => s.directCheckoutKey), completeOrder = useStore((s) => s.completeOrder);
-  const items = useMemo(() => directKey ? cart.filter((line) => line.productId + '::' + line.size === directKey) : cart, [cart, directKey]);
+function CheckoutContent() {
+  const searchParams = useSearchParams();
+  const checkoutMode: 'cart' | 'buyNow' = searchParams.get('mode') === 'buy-now' ? 'buyNow' : 'cart';
+  const cart = useStore((s) => s.cart), buyNowItem = useStore((s) => s.buyNowItem), products = useStore((s) => s.products), completeOrder = useStore((s) => s.completeOrder);
+  const items = useMemo(() => checkoutMode === 'buyNow' ? (buyNowItem ? [buyNowItem] : []) : cart, [cart, buyNowItem, checkoutMode]);
   const subtotal = items.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0);
   const [customer, setCustomer] = useState<Customer>({ name: '', email: '', address: '' }), [loading, setLoading] = useState(false), [orderId, setOrderId] = useState(''), [mockCard, setMockCard] = useState('4242 4242 4242 4242'), [orderError, setOrderError] = useState(''), [orderTotal, setOrderTotal] = useState(0);
   const update = (field: keyof Customer, value: string) => setCustomer((s) => ({ ...s, [field]: value }));
-  const submit = (e: FormEvent) => { e.preventDefault(); if (!items.length || loading) return; setOrderError(''); setLoading(true); window.setTimeout(() => { const id = completeOrder(customer); if (id) { setOrderTotal(subtotal); setOrderId(id); } else setOrderError('One or more pieces no longer have enough stock. Please review your bag and try again.'); setLoading(false); }, 1450); };
+  const submit = (e: FormEvent) => { e.preventDefault(); if (!items.length || loading) return; setOrderError(''); setLoading(true); window.setTimeout(() => { const id = completeOrder(customer, checkoutMode); if (id) { setOrderTotal(subtotal); setOrderId(id); } else setOrderError('One or more pieces no longer have enough stock. Please review your bag and try again.'); setLoading(false); }, 1450); };
   if (orderId) return <main className="confirmation-page"><div className="confirmation-card"><div className="confirmation-icon"><Check size={30} /></div><span className="eyebrow">ORDER CONFIRMED / DEMO</span><h1>It's yours<span>.</span></h1><p>Your order has been created successfully. This was a simulated checkout; no payment was processed.</p><div className="order-id"><span>DEMO ORDER NUMBER</span><b>{orderId}</b></div><div className="confirmation-meta"><div><span>SHIP TO</span><b>{customer.name}</b><small>{customer.address}</small></div><div><span>ORDER TOTAL</span><b>{formatPrice(orderTotal)}</b><small>Demo payment · Not charged</small></div></div><Link href="/" className="dark-btn">Back to the store <ArrowRight size={16} /></Link><span className="confirmation-foot">THANK YOU FOR GIVING THESE PIECES ANOTHER STORY.</span></div></main>;
   return <main className="commerce-page checkout-page"><header className="commerce-header"><Link href="/" className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><span className="commerce-step">CHECKOUT / DEMO MODE</span><div className="mock-lock"><LockKeyhole size={13} /> SECURE DEMO</div></header>
     <div className="commerce-content"><div className="checkout-title"><Link href="/cart" className="back-text"><ArrowLeft size={14} /> BACK TO BAG</Link><span className="eyebrow">ALMOST THERE</span><h1>Make it <em>yours.</em></h1><p>Tell us where to send your find.</p></div>
@@ -24,4 +27,11 @@ export default function CheckoutPage() {
       </form>}
     </div><footer className="commerce-footer"><span>THRIFTWITHIZZY © 2026</span><span>GOOD CLOTHES. SECOND STORIES.</span></footer>
   </main>;
+}
+
+
+export default function CheckoutPage() {
+  return <Suspense fallback={<main className="commerce-page checkout-page"><div className="commerce-content"><p>Loading checkout…</p></div></main>}>
+    <CheckoutContent />
+  </Suspense>;
 }

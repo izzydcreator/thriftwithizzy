@@ -19,7 +19,7 @@ function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: (
 }
 
 function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
-  const cart = useStore((s) => s.cart), products = useStore((s) => s.products), remove = useStore((s) => s.removeFromCart);
+  const cart = useStore((s) => s.cart), products = useStore((s) => s.products), remove = useStore((s) => s.removeFromCart), setBuyNowItem = useStore((s) => s.setBuyNowItem);
   const subtotal = cart.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0);
   return <AnimatePresence>{open && <>
     <motion.button className="drawer-scrim" onClick={close} aria-label="Close bag" {...fade} />
@@ -27,7 +27,7 @@ function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
       <div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h3>The bag <span>({cartCount(cart)})</span></h3></div><button className="icon-btn" onClick={close} aria-label="Close"><X /></button></div>
       {cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={28} /><h4>Your bag is taking a breather.</h4><p>Find something worth taking home.</p><button className="dark-btn" onClick={close}>Keep browsing</button></div> : <>
         <div className="quick-cart-lines">{cart.map((line) => { const p = products.find((x) => x.id === line.productId); if (!p) return null; return <div className="quick-line" key={cartKey(line.productId, line.size)}><img src={frontAsset(p)} alt={p.name} /><div className="quick-line-info"><strong>{p.name}</strong><span>Size {line.size} · Qty {line.quantity}</span><b>{formatPrice(p.price * line.quantity)}</b></div><button className="remove-mini" onClick={() => remove(line.productId, line.size)} aria-label={'Remove ' + p.name}><X size={15} /></button></div>; })}</div>
-        <div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout" className="dark-btn" onClick={close}>Continue to checkout <ArrowRight size={16} /></Link></div>
+        <div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout?mode=cart" className="dark-btn" onClick={() => { setBuyNowItem(null); close(); }}>Continue to checkout <ArrowRight size={16} /></Link></div>
       </>}
     </motion.aside>
   </>}</AnimatePresence>;
@@ -166,10 +166,10 @@ export default function Home() {
   const products = useStore((s) => s.products);
   const cart = useStore((s) => s.cart);
   const addToCart = useStore((s) => s.addToCart);
-  const setDirectCheckout = useStore((s) => s.setDirectCheckout);
+  const setBuyNowItem = useStore((s) => s.setBuyNowItem);
   const count = cartCount(cart);
   const focused = focusedId ? products.find((p) => p.id === focusedId) ?? null : null;
-  const buy = (p: Product, size: string) => { addToCart(p.id, size); setDirectCheckout(cartKey(p.id, size)); window.location.href = '/checkout'; };
+  const buy = (p: Product, size: string) => { setBuyNowItem({ productId: p.id, size, quantity: 1 }); window.location.href = '/checkout?mode=buy-now'; };
   return <main className="store-app">
     <StoreHeader count={count} onCart={() => setCartOpen(true)} view={view} onBack={() => { setFocusedId(null); setView('landing'); }} />
     {view === 'landing' ? <Landing enter={() => setView('rack')} /> : <><EndlessRack products={products} onSelect={(p) => setFocusedId(p.id)} /><ShopFooter onBrowse={() => { setView('rack'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} /></>}

@@ -1,35 +1,20 @@
-# thriftwithizzy — Virtual Walk-In Store
+# thriftwithizzy — The Endless Wardrobe Rack
 
-An interactive, mobile-first thrift boutique demo built with Next.js 14 App Router, Tailwind CSS, Framer Motion, Lucide React and Zustand persistence.
+A mobile-first thrift boutique demo built with Next.js 14, Framer Motion, Lucide React and Zustand.
 
-## Experience
+## Store experience
+- The original landing design and brand message: “Good clothes. Second stories.”
+- One continuous horizontal wardrobe rack against a textured concrete wall, with inline sections for Shirts, Jackets & Outerwear, Pants / Trousers, and Accessories.
+- Native horizontal touch swipe, desktop click-drag, mouse-wheel and trackpad navigation.
+- Tap a garment to open a product modal on desktop or a bottom sheet on mobile. The rack remains mounted underneath, preserving its scroll position.
+- Twenty seeded pieces (five per category), each with explicit local sideImage and frontImage SVG garment artwork. No model portraits are used on the rack.
+- Bag, quantities, mock checkout, demo order ID and stock decrement. No live payment processing or charges occur.
 
-- Cinematic landing screen and industrial loft store overview.
-- Four navigable category racks with individual product pieces.
-- Product spotlight view with swipe / drag and keyboard arrow navigation.
-- Persistent demo bag, quantity controls and mock checkout.
-- Simulated order creation with a generated demo order ID and local stock decrement. No live payment provider or charges are connected.
-- Demo owner studio at `/admin` with a password gate, multi-image upload, editable product metadata and optional remove.bg integration.
-- Zustand `persist` stores collection, bag, orders and stock in localStorage.
+## Owner studio
+Open /admin and use the demo password 123456. Add a product using separate rack-side and front-view uploads, edit inventory stock, hide/restore listings, delete products, or reset demo data.
+
+## Persistence and deployment note
+This repository does not contain a remote database or object-storage integration. Its existing Zustand persist store uses browser localStorage; owner-uploaded images are held in that browser's storage. This update preserves that existing data layer rather than replacing it. Shared, multi-device inventory requires a separately configured database and media storage service.
 
 ## Run locally
-
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Demo admin
-
-Default demo password: `123456`. Set `ADMIN_PASSWORD` in Vercel environment variables to change it. This is a demonstration gate, not production-grade owner authentication.
-
-## Optional background removal
-
-Set `REMOVE_BG_API_KEY` to enable remove.bg in `/api/remove-background`. Without a key, the API route returns the original image as a local demo fallback. Uploaded assets are saved to browser localStorage; they are not uploaded to permanent media storage.
-
-## Production readiness
-
-Replace Zustand localStorage persistence with Supabase or another database and object storage for a multi-user deployment. Checkout is simulation only; no card validation, payment authorisation or charges occur. Seed images use Unsplash URLs. Each product has separate `rackImage` and `spotlightImage` fields so dedicated assets can replace them independently.
+Run npm install, copy .env.example to .env.local, then run npm run dev. Set ADMIN_PASSWORD in Vercel environment variables to change the demo studio password. The password gate is not production-grade owner authentication.

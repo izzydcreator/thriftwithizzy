@@ -1,81 +1,149 @@
 'use client';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
-import { categories, CategoryId, formatPrice, Product, sideAsset, frontAsset } from '@/lib/catalog';
+import { categories, formatPrice, Product, sideAsset, frontAsset } from '@/lib/catalog';
 import { cartCount, cartKey, useStore } from '@/lib/store';
+
 const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
-function StoreHeader({ count, onCart }: { count: number; onCart: () => void }) { return <header className="store-header"><Link href="/" className="brand-lockup" aria-label="thriftwithizzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><div className="header-mid"><span className="header-status"><i /> THE WALK-IN IS OPEN</span></div><div className="header-actions"><Link href="/admin" className="owner-link">OWNER STUDIO <ArrowUpRight size={13} /></Link><button className="cart-trigger" onClick={onCart} aria-label={"Open cart, " + count + " items"}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button></div></header>; }
+
+function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: () => void; view: 'landing' | 'rack'; onBack: () => void }) {
+  return <header className="store-header">
+    {view === 'rack' ? <button className="back-landing-link" onClick={onBack}><ArrowLeft size={15} /> <span>BACK TO LANDING</span></button> : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link>}
+    <div className="header-mid"><span className="header-status"><i /> {view === 'rack' ? 'THE ENDLESS WARDROBE' : 'THE WALK-IN IS OPEN'}</span></div>
+    <div className="header-actions"><Link href="/admin" className="owner-link">OWNER STUDIO <ArrowUpRight size={13} /></Link><button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button></div>
+  </header>;
+}
+
 function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
- const cart = useStore((s) => s.cart), products = useStore((s) => s.products), remove = useStore((s) => s.removeFromCart);
- const subtotal = cart.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0);
- return <AnimatePresence>{open && <><motion.button className="drawer-scrim" onClick={close} aria-label="Close cart" {...fade} /><motion.aside className="quick-cart" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 29, stiffness: 260 }}><div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h3>The bag <span>({cartCount(cart)})</span></h3></div><button className="icon-btn" onClick={close} aria-label="Close"><X /></button></div>{cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={28} /><h4>Your bag is taking a breather.</h4><p>Find something worth taking home.</p><button className="dark-btn" onClick={close}>Keep browsing</button></div> : <><div className="quick-cart-lines">{cart.map((line) => { const p = products.find((x) => x.id === line.productId); if (!p) return null; return <div className="quick-line" key={cartKey(line.productId, line.size)}><img src={frontAsset(p)} alt={p.name} /><div className="quick-line-info"><strong>{p.name}</strong><span>Size {line.size} · Qty {line.quantity}</span><b>{formatPrice(p.price * line.quantity)}</b></div><button className="remove-mini" onClick={() => remove(line.productId, line.size)} aria-label={"Remove " + p.name}><X size={15} /></button></div>; })}</div><div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout" className="dark-btn" onClick={close}>Continue to checkout <ArrowRight size={16} /></Link></div></>}</motion.aside></>}</AnimatePresence>;
+  const cart = useStore((s) => s.cart), products = useStore((s) => s.products), remove = useStore((s) => s.removeFromCart);
+  const subtotal = cart.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0);
+  return <AnimatePresence>{open && <>
+    <motion.button className="drawer-scrim" onClick={close} aria-label="Close bag" {...fade} />
+    <motion.aside className="quick-cart" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 29, stiffness: 260 }}>
+      <div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h3>The bag <span>({cartCount(cart)})</span></h3></div><button className="icon-btn" onClick={close} aria-label="Close"><X /></button></div>
+      {cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={28} /><h4>Your bag is taking a breather.</h4><p>Find something worth taking home.</p><button className="dark-btn" onClick={close}>Keep browsing</button></div> : <>
+        <div className="quick-cart-lines">{cart.map((line) => { const p = products.find((x) => x.id === line.productId); if (!p) return null; return <div className="quick-line" key={cartKey(line.productId, line.size)}><img src={frontAsset(p)} alt={p.name} /><div className="quick-line-info"><strong>{p.name}</strong><span>Size {line.size} · Qty {line.quantity}</span><b>{formatPrice(p.price * line.quantity)}</b></div><button className="remove-mini" onClick={() => remove(line.productId, line.size)} aria-label={'Remove ' + p.name}><X size={15} /></button></div>; })}</div>
+        <div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout" className="dark-btn" onClick={close}>Continue to checkout <ArrowRight size={16} /></Link></div>
+      </>}
+    </motion.aside>
+  </>}</AnimatePresence>;
 }
-function Landing({ enter }: { enter: () => void }) { return <motion.main className="landing" {...fade} transition={{ duration: .7 }}><div className="landing-noise" /><nav className="landing-nav"><span className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></span><span className="landing-edition">INDEPENDENT THRIFT STORE · IBADAN / EVERYWHERE</span><span className="landing-index">EST. MMXXIV</span></nav><div className="landing-content"><div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><button className="landing-secondary" onClick={enter}>Enter walk-in <span>↗</span></button></div><span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div><div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated thrift fashion rack" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial streetwear styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div></div><div className="landing-bottom"><span>SCROLL LESS. DISCOVER MORE.</span><span>© THRIFTWITHIZZY</span><span>MADE FOR RE-WEAR.</span></div></motion.main>; }
-function RackGarment({ product, index, total, onClick }: { product: Product; index: number; total: number; onClick: () => void }) {
- const out = product.stock < 1;
- return <motion.button layoutId={'garment-' + product.id} className={'rack-garment rack-garment-' + (index % 4) + (out ? ' is-out-of-stock' : '')} style={{ left: (4 + index * (90 / Math.max(total, 1))) + '%', width: Math.min(17, 82 / Math.max(total, 1)) + '%' }} onClick={onClick} whileHover={{ y: -7, rotate: index % 2 ? 1.2 : -1.2 }} transition={{ type: 'spring', stiffness: 280, damping: 18 }} aria-label={'Inspect ' + product.name}>
-  <span className="rack-hanger" aria-hidden="true"><i /></span><span className="rack-item-body"><img src={sideAsset(product)} alt="" /></span>
-  {out && <span className="rack-stock-label">Out of Stock</span>}
-  <span className="garment-price">{formatPrice(product.price)}</span>
- </motion.button>;
-}
-function StoreOverview({ products, choose }: { products: Product[]; choose: (id: CategoryId) => void }) {
- const [scale, setScale] = useState(1);
- useEffect(() => {
-  const resize = () => {
-   const availableHeight = Math.max(440, window.innerHeight - 154);
-   const heightScale = Math.min(1, availableHeight / 760);
-   const widthScale = window.innerWidth > 700 ? Math.min(1, (window.innerWidth - 56) / 1600) : 1;
-   setScale(Math.min(heightScale, widthScale));
-  };
-  resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', resize);
-  return () => { window.removeEventListener('resize', resize); window.removeEventListener('orientationchange', resize); };
- }, []);
- const visibleProducts = products.filter((p) => !p.hidden);
- return <div className="room-pan-viewport" aria-label="Scrollable virtual thrift store room">
-  <div className="room-stage-wrapper" style={{ width: 1600 * scale, height: 760 * scale }}>
-   <motion.section className="overview-scene room-stage" style={{ transform: 'scale(' + scale + ')' }} {...fade} transition={{ duration: .5 }}>
-    <div className="loft-ceiling"><div className="ceiling-beam beam-a" /><div className="ceiling-beam beam-b" /><div className="tube tube-a" /><div className="tube tube-b" /><div className="tube tube-c" /><div className="duct duct-a" /><div className="duct duct-b" /></div>
-    <div className="scene-wall"><div className="wall-stamp">THRIFTWITHIZZY <span>—</span> CURATED SECONDHAND</div><div className="wall-shelf shelf-one" /><div className="wall-shelf shelf-two" /></div>
-    <div className="scene-intro"><span className="eyebrow">THE FLOOR · 001</span><h2>Take a look<br />around<span>.</span></h2><p>Four corners. A hundred possibilities.<br />Start wherever you like.</p></div>
-    <div className="store-floor">
-     <div className="store-racks">{categories.map((category) => {
-      const items = visibleProducts.filter((p) => p.category === category.id);
-      const available = items.filter((p) => p.stock > 0).length;
-      return <motion.button key={category.id} className={'store-rack rack-' + category.id} onClick={() => choose(category.id)} whileHover={{ y: -9 }} transition={{ type: 'spring', stiffness: 180 }}>
-       <div className="rack-label"><span>{category.countLabel}</span><b>{category.title}</b><ArrowUpRight size={15} /></div>
-       <div className="rack-topbar"><span /><span /><span /></div>
-       <div className="overview-hangers">{items.slice(0, 4).map((p, idx) => <span key={p.id} className={'overview-hanger hanger-' + idx + (p.stock < 1 ? ' is-out-of-stock' : '')}><i /><img src={sideAsset(p)} alt="" />{p.stock < 1 && <em>OUT</em>}</span>)}</div>
-       <div className="rack-frame"><i /><i /><i /><i /></div><div className="rack-base" />
-       <div className="rack-meta"><span>{items.length.toString().padStart(2, '0')} PIECES · {available.toString().padStart(2, '0')} AVAILABLE</span><span>EXPLORE <ArrowRight size={11} /></span></div>
-      </motion.button>;
-     })}</div>
-     <div className="accessory-case"><div className="case-top" /><div className="case-glass"><span className="case-label">OBJECTS & EXTRAS</span><div className="case-items">{visibleProducts.filter((p) => p.category === 'accessories').slice(0, 2).map((p) => <img key={p.id} src={frontAsset(p)} alt={p.name} />)}</div></div><div className="case-legs"><i /><i /></div></div>
-     <div className="floor-rug"><span>KEEP OUT</span><small>UNLESS YOU HAVE GOOD TASTE</small></div>
+
+function Landing({ enter }: { enter: () => void }) {
+  return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
+    <div className="landing-noise" />
+    <nav className="landing-nav"><span className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></span><span className="landing-edition">INDEPENDENT THRIFT STORE · IBADAN / EVERYWHERE</span><span className="landing-index">EST. MMXXIV</span></nav>
+    <div className="landing-content">
+      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><button className="landing-secondary" onClick={enter}>Enter walk-in <span>↗</span></button></div><span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
+      <div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated clothing and wardrobe pieces" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial fashion styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div>
     </div>
-    <div className="scene-bottom-note"><span>01 / 04 — SELECT A RACK TO EXPLORE</span><span>MOVE SLOW. FIND SOMETHING GOOD.</span></div>
-   </motion.section>
-  </div>
- </div>;
+    <div className="landing-bottom"><span>SCROLL LESS. DISCOVER MORE.</span><span>© THRIFTWITHIZZY</span><span>MADE FOR RE-WEAR.</span></div>
+  </motion.main>;
 }
-function CategoryScene({ category, products, select }: { category: CategoryId; products: Product[]; select: (p: Product) => void }) { const meta = categories.find((c) => c.id === category)!; return <motion.section className="category-scene" {...fade} transition={{ duration: .45 }}><div className="concrete-texture" /><div className="category-wall-copy"><span className="eyebrow">THE RACK / {meta.countLabel}</span><h2>{meta.title}<span>.</span></h2><p>{meta.note}</p></div><div className="category-rack-stage"><div className="pipe-rack"><div className="pipe-end left" /><div className="pipe-end right" /><div className="pipe-bar main-bar" />{products.map((p, i) => <RackGarment key={p.id} product={p} index={i} total={products.length} onClick={() => select(p)} />)}<div className="pipe-bar lower-bar" /><div className="pipe-foot foot-left" /><div className="pipe-foot foot-right" /></div><div className="rack-shadow" /><div className="rack-instruction"><span>✳</span> SELECT A PIECE TO INSPECT</div></div><div className="category-footer"><span>{products.length.toString().padStart(2, '0')} PIECES IN THIS DROP</span><span>ONE-OFF FINDS. WHEN THEY'RE GONE, THEY'RE GONE.</span></div></motion.section>; }
-function Spotlight({ product, categoryProducts, onBack, onChange, add, buy }: { product: Product; categoryProducts: Product[]; onBack: () => void; onChange: (p: Product) => void; add: (p: Product, size: string) => void; buy: (p: Product, size: string) => void }) {
- const [size, setSize] = useState(product.sizes[0] ?? 'OS'), [added, setAdded] = useState(false);
- const index = categoryProducts.findIndex((p) => p.id === product.id);
- const move = useCallback((dir: number) => { const next = categoryProducts[(index + dir + categoryProducts.length) % categoryProducts.length]; if (next) onChange(next); }, [categoryProducts, index, onChange]);
- useEffect(() => { setSize(product.sizes[0] ?? 'OS'); setAdded(false); }, [product.id, product.sizes]);
- useEffect(() => { const handler = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); if (e.key === 'Escape') onBack(); }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, [move, onBack]);
- const out = product.stock < 1;
- return <motion.section className="spotlight-scene" {...fade} transition={{ duration: .35 }}><div className="spotlight-grain" /><div className="spotlight-side-note"><span>THRIFTWITHIZZY / OBJECT STUDY</span><b>NO. {String(index + 1).padStart(2, '0')}</b><span>PRE-LOVED, RE-LOVED.</span></div><div className="spotlight-rack-preview"><span className="preview-label">THE REST OF THE RACK</span><div className="preview-rail">{categoryProducts.map((p) => <button key={p.id} onClick={() => onChange(p)} className={p.id === product.id ? 'preview-item active' : 'preview-item'}><img src={sideAsset(p)} alt={p.name} />{p.stock < 1 && <em>OUT</em>}</button>)}</div></div><motion.div className="spotlight-object" key={product.id} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.72} onDragEnd={(_, info) => { if (info.offset.x < -60) move(1); if (info.offset.x > 60) move(-1); }} initial={{ opacity: 0, rotateY: -18, y: 22, scale: .94 }} animate={{ opacity: 1, rotateY: 0, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 19 }}><div className="spotlight-plinth" /><div className="stand"><span className="stand-ball" /><span className="stand-pole" /><span className="stand-base" /></div><motion.img layoutId={'garment-' + product.id} className="spotlight-product-image" src={frontAsset(product)} alt={product.name} draggable={false} /><div className="object-shadow" /></motion.div><div className="spotlight-counter"><span>SWIPE TO EXPLORE</span><div><button onClick={() => move(-1)} aria-label="Previous product"><ChevronLeft /></button><b>{String(index + 1).padStart(2, '0')} <i>/</i> {String(categoryProducts.length).padStart(2, '0')}</b><button onClick={() => move(1)} aria-label="Next product"><ChevronRight /></button></div></div><motion.aside className="product-panel" key={product.id + '-panel'} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .08, duration: .38 }}><div className="product-panel-top"><span className="eyebrow">THE FIND / {categories.find((c) => c.id === product.category)?.title.toUpperCase()}</span>{product.badge && <span className="product-badge"><Sparkles size={12} /> {product.badge}</span>}</div><h2>{product.name}</h2><div className="spot-price">{formatPrice(product.price)} <span>· {product.colour}</span></div><p className="product-description">{product.description}</p><div className="product-stock"><span>AVAILABILITY</span><b>{out ? 'Out of Stock' : product.stock + ' LEFT IN THE STUDIO'}</b></div><div className="size-heading"><span>SELECT SIZE</span><span>SIZE GUIDE ↗</span></div><div className="size-options">{product.sizes.map((s) => <button key={s} onClick={() => setSize(s)} className={s === size ? 'selected' : ''}>{s}</button>)}</div><button className="add-btn" disabled={out} onClick={() => { add(product, size); setAdded(true); window.setTimeout(() => setAdded(false), 1800); }}>{added ? <><Check size={16} /> ADDED TO BAG</> : <>ADD TO BAG <ArrowUpRight size={16} /></>}</button><button className="buy-btn" disabled={out} onClick={() => buy(product, size)}>BUY THIS PIECE NOW <ArrowRight size={15} /></button><div className="panel-foot"><span>✳ ONE-OFF FINDS</span><span>RE-WEAR. REPEAT.</span></div></motion.aside><div className="spotlight-bottom"><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><span>THRIFTWITHIZZY — IBADAN / ONLINE</span></div></motion.section>;
+
+function RackGarment({ product, onClick }: { product: Product; onClick: () => void }) {
+  const out = product.stock < 1;
+  return <motion.button layout className={'rack-piece' + (out ? ' is-out-of-stock' : '')} onClick={onClick} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 260, damping: 19 }} aria-label={'Inspect ' + product.name + (out ? ', out of stock' : '')}>
+    <span className="rack-piece-halo" /><img className="rack-side-art" src={sideAsset(product)} alt="" draggable={false} />
+    {out && <span className="rack-out-label">OUT OF STOCK</span>}
+    <span className="rack-piece-price">{formatPrice(product.price)}</span><span className="rack-piece-name">{product.name}</span>
+  </motion.button>;
 }
+
+function EndlessRack({ products, onSelect }: { products: Product[]; onSelect: (p: Product) => void }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+  const suppressClick = useRef(false);
+  const visibleProducts = useMemo(() => products.filter((p) => !p.hidden), [products]);
+  const stopDrag = () => {
+    if (!drag.current.active) return;
+    drag.current.active = false;
+    if (drag.current.moved) { suppressClick.current = true; window.setTimeout(() => { suppressClick.current = false; }, 120); }
+  };
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { active: true, startX: e.clientX, startScroll: e.currentTarget.scrollLeft, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag.current.active || !scrollRef.current) return;
+    const delta = e.clientX - drag.current.startX;
+    if (Math.abs(delta) > 6) drag.current.moved = true;
+    if (drag.current.moved) scrollRef.current.scrollLeft = drag.current.startScroll - delta;
+  };
+  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!scrollRef.current) return;
+    const movement = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (movement !== 0) { e.preventDefault(); scrollRef.current.scrollLeft += movement; }
+  };
+  const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (suppressClick.current) { e.preventDefault(); e.stopPropagation(); suppressClick.current = false; }
+  };
+  return <section className="endless-rack-scene">
+    <div className="rack-concrete-grain" /><div className="rack-wall-mark"><span>THRIFTWITHIZZY</span><i /> <span>CURATED SECONDHAND / 001</span></div>
+    <div className="rack-scene-heading"><span className="eyebrow">THE WARDROBE / 20 FINDS</span><h2>Take your <em>time.</em></h2><p>Twenty pieces. One long rail. Find the one that feels like yours.</p></div>
+    <div className="rack-scroll-hint"><span>←</span> DRAG OR SWIPE TO BROWSE <span>→</span></div>
+    <div ref={scrollRef} className="rack-scroll" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onWheel={onWheel} onClickCapture={onClickCapture} aria-label="Endless horizontal wardrobe rack">
+      <div className="rack-track"><div className="rack-track-pipe" /><div className="rack-track-lower-pipe" />
+        {categories.map((category, categoryIndex) => {
+          const sectionProducts = visibleProducts.filter((p) => p.category === category.id);
+          return <section className="rack-category" key={category.id} aria-label={category.title}>
+            <div className="rack-category-heading">{categoryIndex === 0 ? <span className="rack-section-marker">START HERE / {category.title.toUpperCase()}</span> : <span className="rack-transition-marker">ENTERING: {category.title.toUpperCase()} <b>→</b></span>}<small>{String(sectionProducts.length).padStart(2, '0')} PIECES</small></div>
+            <div className="rack-category-pieces">{sectionProducts.length ? sectionProducts.map((p) => <RackGarment key={p.id} product={p} onClick={() => onSelect(p)} />) : <div className="rack-empty-category">No pieces on this section just yet.</div>}</div>
+          </section>;
+        })}
+        <div className="rack-end-marker"><span>END OF THIS DROP</span><b>MORE STORIES SOON.</b></div>
+      </div>
+    </div>
+    <div className="rack-scene-footer"><span>ONE-OFF FINDS. WHEN THEY'RE GONE, THEY'RE GONE.</span><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span></div>
+  </section>;
+}
+
+function ProductModal({ product, onClose, onAdd, onBuy }: { product: Product; onClose: () => void; onAdd: (p: Product, size: string) => void; onBuy: (p: Product, size: string) => void }) {
+  const [size, setSize] = useState(product.sizes[0] ?? 'OS');
+  const [added, setAdded] = useState(false);
+  const out = product.stock < 1;
+  useEffect(() => { setSize(product.sizes[0] ?? 'OS'); setAdded(false); }, [product.id, product.sizes]);
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handler);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', handler); document.body.style.overflow = ''; };
+  }, [onClose]);
+  return <AnimatePresence>
+    <motion.button className="product-modal-scrim" aria-label="Close product details" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+    <motion.div className="product-modal-shell" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" initial={{ opacity: 0, y: 22, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .985 }} transition={{ type: 'spring', stiffness: 230, damping: 25 }}>
+      <button className="product-modal-close" onClick={onClose} aria-label="Close product"><X size={18} /></button>
+      <div className="product-modal-visual"><span className="eyebrow">THE FIND / {categories.find((c) => c.id === product.category)?.title.toUpperCase()}</span><img className="product-modal-image" src={frontAsset(product)} alt={product.name} /><span className="product-modal-image-caption">FRONT VIEW / OBJECT NO. {product.id.toUpperCase()}</span></div>
+      <div className="product-modal-details"><span className="eyebrow">PRE-LOVED. RE-LOVED.</span><h2 id="product-modal-title">{product.name}<span>.</span></h2><div className="product-modal-price">{formatPrice(product.price)} <small>· {product.colour}</small></div>
+        {product.badge && <span className="product-modal-tag">{product.badge}</span>}<p className="product-modal-description">{product.description}</p>
+        <div className={'product-modal-stock' + (out ? ' out' : '')}><span>AVAILABILITY</span><b>{out ? 'OUT OF STOCK' : product.stock + (product.stock === 1 ? ' PIECE LEFT' : ' PIECES LEFT')}</b></div>
+        <div className="product-modal-size-heading"><span>SELECT SIZE</span><small>SIZE / FIT</small></div><div className="product-modal-sizes">{product.sizes.map((s) => <button key={s} onClick={() => setSize(s)} className={s === size ? 'selected' : ''} disabled={out}>{s}</button>)}</div>
+        {out && <div className="product-modal-out-note">This piece has found its next home. Check back for new finds.</div>}
+        <div className="product-modal-actions"><button className="product-modal-add" disabled={out} onClick={() => { onAdd(product, size); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}>{added ? <><Check size={16} /> ADDED TO BAG</> : <>ADD TO BAG <ArrowUpRight size={16} /></>}</button><button className="product-modal-buy" disabled={out} onClick={() => onBuy(product, size)}>BUY THIS PIECE NOW <ArrowRight size={15} /></button></div>
+        <div className="product-modal-foot"><span>✳ ONE-OFF FINDS</span><span>RE-WEAR. REPEAT.</span></div>
+      </div>
+    </motion.div>
+  </AnimatePresence>;
+}
+
 export default function Home() {
- const [view, setView] = useState<'landing' | 'overview' | 'category' | 'spotlight'>('landing'), [category, setCategory] = useState<CategoryId>('shirts'), [focused, setFocused] = useState<Product | null>(null), [cartOpen, setCartOpen] = useState(false);
- const products = useStore((s) => s.products), cart = useStore((s) => s.cart), addToCart = useStore((s) => s.addToCart), setDirectCheckout = useStore((s) => s.setDirectCheckout);
- const count = cartCount(cart), categoryProducts = useMemo(() => products.filter((p) => p.category === category), [products, category]);
- const openCategory = (id: CategoryId) => { setCategory(id); setView('category'); }, openProduct = (p: Product) => { setFocused(p); setView('spotlight'); };
- const back = () => setView((v) => v === 'spotlight' ? 'category' : v === 'category' ? 'overview' : 'landing');
- const buy = (p: Product, size: string) => { addToCart(p.id, size); setDirectCheckout(cartKey(p.id, size)); window.location.href = '/checkout'; };
- return <main className="store-app"><StoreHeader count={count} onCart={() => setCartOpen(true)} /><AnimatePresence mode="wait">{view === 'landing' && <Landing key="landing" enter={() => setView('overview')} />}{view === 'overview' && <motion.div key="overview" className="scene-container" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }}><StoreOverview products={products} choose={openCategory} /></motion.div>}{view === 'category' && <motion.div key={'category-' + category} className="scene-container" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -25 }}><button className="scene-back" onClick={back}><ArrowLeft size={16} /> BACK TO STORE</button><CategoryScene category={category} products={categoryProducts} select={openProduct} /></motion.div>}{view === 'spotlight' && focused && <motion.div key={'spotlight-' + focused.id} className="scene-container" initial={{ opacity: 0, scale: .99 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }}><button className="scene-back spotlight-back" onClick={back}><ArrowLeft size={16} /> BACK TO RACK</button><Spotlight product={focused} categoryProducts={categoryProducts} onBack={back} onChange={setFocused} add={(p, s) => addToCart(p.id, s)} buy={buy} /></motion.div>}</AnimatePresence>{view === 'overview' && <footer className="store-footer"><span>THRIFTWITHIZZY © 2026</span><span>FOUND WITH FEELING. WORN WITH PURPOSE.</span><Link href="/admin">OWNER STUDIO ↗</Link></footer>}<CartQuickView open={cartOpen} close={() => setCartOpen(false)} /></main>;
+  const [view, setView] = useState<'landing' | 'rack'>('landing');
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const products = useStore((s) => s.products);
+  const cart = useStore((s) => s.cart);
+  const addToCart = useStore((s) => s.addToCart);
+  const setDirectCheckout = useStore((s) => s.setDirectCheckout);
+  const count = cartCount(cart);
+  const focused = focusedId ? products.find((p) => p.id === focusedId) ?? null : null;
+  const buy = (p: Product, size: string) => { addToCart(p.id, size); setDirectCheckout(cartKey(p.id, size)); window.location.href = '/checkout'; };
+  return <main className="store-app">
+    <StoreHeader count={count} onCart={() => setCartOpen(true)} view={view} onBack={() => { setFocusedId(null); setView('landing'); }} />
+    {view === 'landing' ? <Landing enter={() => setView('rack')} /> : <EndlessRack products={products} onSelect={(p) => setFocusedId(p.id)} />}
+    <AnimatePresence>{focused && <ProductModal key={focused.id} product={focused} onClose={() => setFocusedId(null)} onAdd={(p, size) => addToCart(p.id, size)} onBuy={buy} />}</AnimatePresence>
+    <CartQuickView open={cartOpen} close={() => setCartOpen(false)} />
+  </main>;
 }

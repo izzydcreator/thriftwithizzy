@@ -4,3 +4,26 @@
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:850px){.admin-workspace{grid-template-columns:1fr}.admin-side{margin-top:55px}.admin-stats>div{padding:15px}.admin-stats b{font-size:25px}}
 @media(max-width:600px){.admin-header{height:62px;padding:0 17px}.admin-header-center{display:none}.admin-wrap{padding:32px 17px 55px}.admin-title-row{align-items:flex-start;flex-direction:column}.admin-title-row h1{font-size:45px}.reset-btn{align-self:flex-start}.admin-stats{grid-template-columns:1fr 1fr;margin:28px 0 35px}.admin-stats>div:nth-child(2){border-right:0}.admin-stats>div:nth-child(-n+2){border-bottom:1px solid #2b2c251b}.admin-workspace{display:block}.admin-side{margin-top:45px}.draft-grid{grid-template-columns:repeat(2,1fr)}.admin-footer span:nth-child(2){display:none}.admin-gate-card{padding:32px 22px}.commerce-header .brand-lockup{font-size:16px}}
+
+/* Paired rack/spotlight image upload controls and inventory actions. */
+.paired-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+.asset-upload-tile{position:relative;min-height:230px;background:#e7e6de;border:1px dashed #33362b60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;gap:10px;overflow:hidden;cursor:pointer}
+.asset-upload-tile>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3}
+.asset-upload-kicker{align-self:flex-start;font:7px var(--mono);letter-spacing:.12em;color:#77796f}
+.asset-upload-empty{height:130px;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#76786e}
+.asset-upload-empty b{font:500 16px var(--display);color:#34362e}
+.asset-upload-empty small{font:8px var(--mono);color:#909187}
+.asset-upload-preview{width:100%;height:130px;object-fit:contain;background:linear-gradient(135deg,#e9e8e0 25%,#deddd5 25%,#deddd5 50%,#e9e8e0 50%,#e9e8e0 75%,#deddd5 75%);background-size:18px 18px}
+.asset-upload-tile .upload-cta{margin-top:auto;z-index:1}
+.inventory-managed{grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0}
+.inventory-managed img{width:44px;height:55px;object-fit:contain;background:#e4e3db;mix-blend-mode:multiply}
+.inventory-managed.is-hidden{opacity:.56}
+.inventory-managed-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.inventory-managed-info>b{font-size:9px;line-height:1.35}
+.inventory-managed-info>small{font:7px var(--mono);color:#85877d}
+.inventory-stock-edit{display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important;margin:2px 0 0!important;color:#77796f!important;font:6px var(--mono)!important}
+.inventory-stock-edit input{width:52px;padding:4px 5px;border:1px solid #2a2b241c;background:#f5f4ee;font:9px var(--mono);color:#24251f}
+.inventory-actions{display:flex;flex-direction:column;gap:5px}
+.inventory-actions button{border:1px solid #282a241e;background:transparent;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 6px;color:#64675b;font:6px var(--mono);letter-spacing:.05em}
+.inventory-actions .delete-inventory{color:#9e695a}
+@media(max-width:600px){.paired-upload-grid{grid-template-columns:1fr}.asset-upload-tile{min-height:205px}.asset-upload-empty{height:100px}.asset-upload-preview{height:120px}.inventory-managed{grid-template-columns:38px minmax(0,1fr) auto;gap:7px}.inventory-managed img{width:38px;height:48px}.inventory-actions button span{display:none}}

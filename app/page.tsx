@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
 import { categories, formatPrice, Product, sideAsset, frontAsset } from '@/lib/catalog';
 import { cartCount, cartKey, useStore } from '@/lib/store';
@@ -12,7 +12,10 @@ function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: (
   const brand = <><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></>;
   return <header className="store-header">
     {view === 'rack'
-      ? <button className="brand-lockup header-brand-button" onClick={onBack} aria-label="Back to landing">{brand}</button>
+      ? <div className="store-header-brand-group">
+          <button className="back-landing-link" onClick={onBack} aria-label="Return to homepage"><ArrowLeft size={14} /><span>HOME</span></button>
+          <button className="brand-lockup header-brand-button" onClick={onBack} aria-label="Back to landing">{brand}</button>
+        </div>
       : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home">{brand}</Link>}
     <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button>
   </header>;
@@ -66,7 +69,17 @@ function Landing({ enter }: { enter: () => void }) {
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
     <div className="landing-noise" />
     <div className="landing-content">
-      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button></div><span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
+      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button></div>
+        <details className="navigation-guide">
+          <summary><span>HOW TO NAVIGATE</span><span className="navigation-guide-toggle">4 QUICK TIPS <ArrowRight size={12} /></span></summary>
+          <ol className="navigation-guide-list">
+            <li><b>01</b><span><strong>Swipe sideways</strong> to explore Shirts, Jackets, Pants and Accessories.</span></li>
+            <li><b>02</b><span><strong>Tap a garment</strong> to view details, choose a size, add to Bag or buy now.</span></li>
+            <li><b>03</b><span><strong>Tap the logo</strong> any time to return to the homepage.</span></li>
+            <li><b>04</b><span><strong>Tap the Bag icon</strong> to review your bag and continue to checkout.</span></li>
+          </ol>
+        </details>
+        <span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
       <div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated clothing and wardrobe pieces" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial fashion styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div>
     </div>
     <ShopFooter onBrowse={enter} />

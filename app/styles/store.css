@@ -319,3 +319,35 @@
  .shop-footer-brand p{font-size:15px}
  .shop-footer-bottom{font-size:5.5px}
 }
+
+
+/* Navigation guide and explicit rack-to-home control. */
+.store-header-brand-group{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);min-width:0}
+.back-landing-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:8px 11px;border:1px solid #ffffff2b;background:#ffffff08;color:#d7d7cd;font:9px var(--mono);letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.back-landing-link:hover{background:#ffffff15;border-color:#c4ef6570;color:#c4ef65}
+.back-landing-link:focus-visible,.header-brand-button:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+.navigation-guide{width:min(100%,510px);margin:15px 0 0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;color:#c0c1b7}
+.navigation-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;cursor:pointer;list-style:none;color:#aaa99f;font:8px var(--mono);letter-spacing:.15em}
+.navigation-guide summary::-webkit-details-marker{display:none}
+.navigation-guide summary::marker{content:""}
+.navigation-guide summary:focus-visible{outline:1px solid var(--acid);outline-offset:3px}
+.navigation-guide-toggle{display:inline-flex;align-items:center;gap:7px;color:#c4c7b8;font-size:7px;letter-spacing:.11em}
+.navigation-guide[open] .navigation-guide-toggle svg{transform:rotate(90deg)}
+.navigation-guide-toggle svg{transition:transform .2s ease}
+.navigation-guide-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin:0;padding:3px 0 13px;list-style:none}
+.navigation-guide-list li{display:flex;align-items:flex-start;gap:9px;color:#aeb0a5;font-size:9px;line-height:1.5}
+.navigation-guide-list li>b{flex:0 0 auto;color:#c4ef65;font:8px var(--mono);padding-top:1px}
+.navigation-guide-list li strong{color:#eeede6;font-weight:600}
+@media(max-width:620px){
+ .store-header-brand-group{gap:9px}
+ .back-landing-link{min-height:32px;padding:7px 8px;gap:5px;font-size:8px}
+ .navigation-guide{width:100%;margin-top:12px}
+ .navigation-guide summary{min-height:32px;font-size:7px}
+ .navigation-guide-list{grid-template-columns:1fr;gap:7px;padding:2px 0 11px}
+ .navigation-guide-list li{font-size:8px;line-height:1.45;max-width:390px}
+}
+@media(max-width:360px){
+ .store-header-brand-group{gap:7px}
+ .back-landing-link{padding:6px 7px;font-size:7px}
+ .store-header-brand-group .brand-lockup{gap:7px;font-size:15px}
+}

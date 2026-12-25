@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
 import { categories, formatPrice, Product, sideAsset, frontAsset } from '@/lib/catalog';
 import { cartCount, cartKey, useStore } from '@/lib/store';
@@ -9,10 +9,12 @@ import { cartCount, cartKey, useStore } from '@/lib/store';
 const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
 
 function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: () => void; view: 'landing' | 'rack'; onBack: () => void }) {
+  const brand = <><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></>;
   return <header className="store-header">
-    {view === 'rack' ? <button className="back-landing-link" onClick={onBack}><ArrowLeft size={15} /> <span>BACK TO LANDING</span></button> : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link>}
-    <div className="header-mid"><span className="header-status"><i /> {view === 'rack' ? 'THE ENDLESS WARDROBE' : 'THE WALK-IN IS OPEN'}</span></div>
-    <div className="header-actions"><Link href="/admin" className="owner-link">OWNER STUDIO <ArrowUpRight size={13} /></Link><button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button></div>
+    {view === 'rack'
+      ? <button className="brand-lockup header-brand-button" onClick={onBack} aria-label="Back to landing">{brand}</button>
+      : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home">{brand}</Link>}
+    <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button>
   </header>;
 }
 
@@ -34,9 +36,8 @@ function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
 function Landing({ enter }: { enter: () => void }) {
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
     <div className="landing-noise" />
-    <nav className="landing-nav"><span className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></span><span className="landing-edition">INDEPENDENT THRIFT STORE · IBADAN / EVERYWHERE</span><span className="landing-index">EST. MMXXIV</span></nav>
     <div className="landing-content">
-      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><button className="landing-secondary" onClick={enter}>Enter walk-in <span>↗</span></button></div><span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
+      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button></div><span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
       <div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated clothing and wardrobe pieces" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial fashion styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div>
     </div>
     <div className="landing-bottom"><span>SCROLL LESS. DISCOVER MORE.</span><span>© THRIFTWITHIZZY</span><span>MADE FOR RE-WEAR.</span></div>

@@ -54,6 +54,7 @@ function ShopFooter({ onBrowse }: { onBrowse: () => void }) {
         <span className="shop-footer-label">EXPLORE</span>
         <button type="button" onClick={onBrowse}>Browse store <ArrowUpRight size={13} /></button>
         <Link href="/cart">Bag / Cart</Link>
+        <Link href="/lookbook">The Lookbook</Link>
         <a href={questionsHref}>Size guide / FAQ</a>
       </nav>
       <div className="shop-footer-contact">
@@ -73,7 +74,7 @@ function Landing({ enter }: { enter: () => void }) {
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
     <div className="landing-noise" />
     <div className="landing-content">
-      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button></div>
+      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><Link href="/lookbook" className="landing-secondary">THE LOOKBOOK <ArrowUpRight size={15}/></Link></div>
         <details className="navigation-guide">
           <summary><span>HOW TO NAVIGATE</span><span className="navigation-guide-toggle">4 QUICK TIPS <ArrowRight size={12} /></span></summary>
           <ol className="navigation-guide-list">
@@ -168,6 +169,16 @@ function ProductModal({ product, onClose, onAdd, onBuy }: { product: Product; on
       <div className="product-modal-visual"><span className="eyebrow">THE FIND / {categories.find((c) => c.id === product.category)?.title.toUpperCase()}</span><img className="product-modal-image" src={frontAsset(product)} alt={product.name} /><span className="product-modal-image-caption">FRONT VIEW / OBJECT NO. {product.id.toUpperCase()}</span></div>
       <div className="product-modal-details"><span className="eyebrow">PRE-LOVED. RE-LOVED.</span><h2 id="product-modal-title">{product.name}<span>.</span></h2><div className="product-modal-price">{formatAmount(product.price)} <small>· {product.colour}</small></div>
         {product.badge && <span className="product-modal-tag">{product.badge}</span>}<p className="product-modal-description">{product.description}</p>
+        <section className="garment-passport" aria-label="Garment passport">
+          <div className="garment-passport-heading"><div><span className="eyebrow">THE GARMENT PASSPORT</span><h3>Know the piece.</h3></div><span className="passport-one-off">ONE-OFF FIND</span></div>
+          <dl className="garment-passport-grid">
+            <div><dt>CONDITION</dt><dd>{product.condition || 'Not yet recorded'}</dd></div>
+            <div><dt>MATERIAL</dt><dd>{product.material || 'Not yet recorded'}</dd></div>
+            <div className="passport-measurements"><dt>MEASUREMENTS</dt><dd>{product.measurements || 'Not yet recorded'}</dd></div>
+            <div className="passport-fit-notes"><dt>FIT NOTES</dt><dd>{product.fitNotes || 'No additional fit notes yet.'}</dd></div>
+          </dl>
+          {(!product.condition || !product.material || !product.measurements) && <p className="passport-pending-note">Some details are still being added. Please use the available size options as a guide.</p>}
+        </section>
         <div className={'product-modal-stock' + (out ? ' out' : '')}><span>AVAILABILITY</span><b>{out ? 'OUT OF STOCK' : product.stock + (product.stock === 1 ? ' PIECE LEFT' : ' PIECES LEFT')}</b></div>
         <div className="product-modal-size-heading"><span>SELECT SIZE</span><small>SIZE / FIT</small></div><div className="product-modal-sizes">{product.sizes.map((s) => <button key={s} onClick={() => setSize(s)} className={s === size ? 'selected' : ''} disabled={out}>{s}</button>)}</div>
         {out && <div className="product-modal-out-note">This piece has found its next home. Check back for new finds.</div>}
@@ -182,6 +193,7 @@ export default function Home() {
   const [view, setView] = useState<'landing' | 'rack'>('landing');
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('view') === 'rack') setView('rack'); }, []);
   const products = useStore((s) => s.products);
   const cart = useStore((s) => s.cart);
   const addToCart = useStore((s) => s.addToCart);

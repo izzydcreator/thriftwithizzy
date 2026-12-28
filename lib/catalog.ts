@@ -4,6 +4,8 @@ export type Product = {
   id: string; name: string; category: CategoryId; price: number; stock: number;
   description: string; sizes: string[]; sideImage: string; frontImage: string;
   colour: string; badge?: string; hidden?: boolean; rackImage?: string; spotlightImage?: string;
+  condition?: 'Like New' | 'Excellent' | 'Good' | 'Vintage Character';
+  material?: string; measurements?: string; fitNotes?: string;
 };
 export const categories: Category[] = [
   { id: 'shirts', title: 'Shirts', countLabel: '01 / 04', note: 'Everyday layers, better stories.' },

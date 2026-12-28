@@ -41,6 +41,12 @@ function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
 
 
 function Landing({ enter }: { enter: () => void }) {
+  const [collageAnimating, setCollageAnimating] = useState(false);
+  const playCollageAnimation = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setCollageAnimating(false);
+    window.requestAnimationFrame(() => setCollageAnimating(true));
+  };
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
     <div className="landing-noise" />
     <div className="landing-content">
@@ -55,7 +61,22 @@ function Landing({ enter }: { enter: () => void }) {
           </ol>
         </details>
         <span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
-      <div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated clothing and wardrobe pieces" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial fashion styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div>
+      <div className={'landing-visual' + (collageAnimating ? ' is-animating' : '')}>
+        <div className="landing-visual-orbit orbit-one" aria-hidden="true" />
+        <div className="landing-visual-orbit orbit-two" aria-hidden="true" />
+        <div className="hero-photo-main" aria-hidden="true"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="" /></div>
+        <div className="hero-photo-small" aria-hidden="true"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="" /></div>
+        <div className="floating-stamp" aria-hidden="true" onAnimationEnd={() => setCollageAnimating(false)}><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div>
+        <div className="hero-caption" aria-hidden="true"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div>
+        <button
+          type="button"
+          className="landing-visual-trigger"
+          onClick={playCollageAnimation}
+          aria-label="Animate the wardrobe collage"
+          aria-pressed={collageAnimating}
+          title="Tap to animate"
+        />
+      </div>
     </div>
     <SiteFooter />
   </motion.main>;

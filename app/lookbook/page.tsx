@@ -70,7 +70,7 @@ export default function LookbookPage() {
       <Link href="/" className="brand-lockup" aria-label="ThriftWithIzzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link>
       <span className="lookbook-header-label">EDITORIAL SERIES / VOL. 001</span>
       <CurrencySwitcher tone="dark"/>
-      <Link href="/cart" className="cart-trigger" aria-label={'Open bag, ' + cartCount(cart) + ' items'}><ShoppingBag size={17}/><span>Bag</span><b>{cartCount(cart)}</b></Link>
+      <Link href="/cart" className="cart-trigger" aria-label={'Open bag, ' + cartCount(cart) + ' items'}><ShoppingBag size={19} /><span className="cart-count-badge" aria-hidden="true" data-count={cartCount(cart)}>{cartCount(cart)}</span></Link>
     </header>
     <section className="lookbook-hero">
       <div className="lookbook-hero-top"><span>THRIFTWITHIZZY / STYLE NOTES</span><span>001 — 003 / THE CURRENT EDITS</span></div>

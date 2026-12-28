@@ -422,3 +422,72 @@ button:disabled{filter:saturate(.45)}
   .rack-category-heading{height:43px;gap:7px}
   .rack-section-marker,.rack-transition-marker{min-height:25px;padding:6px 8px!important;font-size:6.5px!important;letter-spacing:.055em}
 }
+
+
+/* Lookbook + Build a Fit: match the shared floating-count bag control. */
+.lookbook-header .cart-trigger,
+.buildfit-header .cart-trigger{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:48px!important;height:48px!important;
+  min-width:48px!important;min-height:48px!important;
+  flex:0 0 48px!important;
+  padding:0!important;gap:0!important;
+  overflow:visible!important;
+  border-radius:50%!important;
+  border:1px solid var(--brand-line)!important;
+  background:var(--brand-green)!important;
+  color:var(--brand-copy)!important;
+}
+.lookbook-header .cart-trigger>svg,
+.buildfit-header .cart-trigger>svg{
+  display:block!important;
+  width:19px!important;height:19px!important;
+  flex:none!important;
+}
+.lookbook-header .cart-trigger .cart-count-badge,
+.buildfit-header .cart-trigger .cart-count-badge{
+  position:absolute!important;
+  top:-7px!important;right:-7px!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  min-width:22px!important;width:auto!important;height:22px!important;
+  padding:0 5px!important;
+  border:2px solid var(--brand-black)!important;
+  border-radius:999px!important;
+  background:var(--brand-butter)!important;
+  color:var(--brand-black)!important;
+  font-family:var(--sans),Arial,sans-serif!important;
+  font-size:11px!important;font-style:normal!important;
+  font-weight:800!important;line-height:1!important;
+  letter-spacing:0!important;text-align:center!important;
+  white-space:nowrap!important;
+  opacity:1!important;visibility:visible!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.28)!important;
+  z-index:10!important;
+}
+@media(max-width:620px){
+  .lookbook-header .cart-trigger,
+  .buildfit-header .cart-trigger{
+    width:42px!important;height:42px!important;
+    min-width:42px!important;min-height:42px!important;
+    flex-basis:42px!important;
+  }
+  .lookbook-header .cart-trigger .cart-count-badge,
+  .buildfit-header .cart-trigger .cart-count-badge{
+    top:-6px!important;right:-6px!important;
+    min-width:20px!important;height:20px!important;
+    font-size:10px!important;
+  }
+}
+@media(max-width:360px){
+  .lookbook-header .cart-trigger,
+  .buildfit-header .cart-trigger{
+    width:40px!important;height:40px!important;
+    min-width:40px!important;min-height:40px!important;
+    flex-basis:40px!important;
+  }
+}

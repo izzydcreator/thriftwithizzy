@@ -64,7 +64,7 @@ export default function BuildAFitPage() {
     });
     if (addedCount > 0) {
       setAdded(true);
-      setFeedback(`${addedCount} ${addedCount === 1 ? 'piece' : 'pieces'} added to your bag${unavailable.length ? ` · ${unavailable.length} no longer available` : ''}.`);
+      setFeedback(addedCount + ' ' + (addedCount === 1 ? 'piece' : 'pieces') + ' added to your bag' + (unavailable.length ? ' · ' + unavailable.length + ' no longer available' : '') + '.');
     } else {
       setAdded(false);
       setFeedback(unavailable.length ? 'Stock changed while you were building this fit. Review the available pieces and try again.' : 'Choose a piece before adding your fit to the bag.');

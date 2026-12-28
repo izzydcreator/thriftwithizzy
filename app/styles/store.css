@@ -612,3 +612,42 @@
   .store-header-rack .currency-control,.store-header-rack .currency-control select{width:68px}
   .store-header-rack .cart-trigger{width:40px;min-width:40px}
 }
+
+
+/* Rack header bag: standalone icon control with a floating butter-yellow count. */
+.store-header-rack .cart-trigger{
+  position:relative;
+  display:grid;place-items:center;
+  width:48px;height:48px;min-width:48px;min-height:48px;
+  padding:0;gap:0;overflow:visible;
+  border:1px solid rgba(255,244,190,.34);
+  border-radius:50%;
+  background:rgba(0,65,57,.72);
+  color:#fff4be;
+}
+.store-header-rack .cart-trigger>svg{width:19px;height:19px;flex:none}
+.store-header-rack .cart-trigger .cart-count-badge{
+  position:absolute;top:-7px;right:-7px;
+  display:grid;place-items:center;
+  min-width:21px;height:21px;padding:0 5px;
+  border:2px solid #080b09;border-radius:999px;
+  background:#ffedaa;color:#17231e;
+  font:600 10px/1 var(--mono);
+  box-shadow:0 2px 8px rgba(0,0,0,.28);
+  z-index:2;
+}
+@media(max-width:620px){
+  .store-header-rack .cart-trigger{
+    width:42px;height:42px;min-width:42px;min-height:42px;
+    padding:0;border-radius:50%;
+  }
+  .store-header-rack .cart-trigger .cart-count-badge{
+    top:-6px;right:-6px;min-width:19px;height:19px;
+    font-size:9px;
+  }
+}
+@media(max-width:360px){
+  .store-header-rack .cart-trigger{
+    width:40px;height:40px;min-width:40px;min-height:40px;
+  }
+}

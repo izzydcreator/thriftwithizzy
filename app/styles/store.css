@@ -351,3 +351,13 @@
  .back-landing-link{padding:6px 7px;font-size:7px}
  .store-header-brand-group .brand-lockup{gap:7px;font-size:15px}
 }
+
+
+/* Local-currency selector shared by the dark storefront and light checkout shell. */
+.currency-control{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:98px;flex:0 0 auto}
+.currency-control-label,.currency-control-note{font:7px var(--mono);letter-spacing:.1em;line-height:1.2;white-space:nowrap}
+.currency-control-label{opacity:.65}.currency-control-note{font-size:6px;letter-spacing:.04em;opacity:.58}
+.currency-control select{appearance:none;max-width:100%;border:1px solid;border-radius:0;padding:6px 21px 6px 8px;font:9px var(--mono);letter-spacing:.04em;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 10px) 50%,calc(100% - 6px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;cursor:pointer}
+.currency-control--dark select{background-color:#ffffff08;border-color:#ffffff38;color:#eeede5}.currency-control--light select{background-color:transparent;border-color:#34362e38;color:#34362e}
+.currency-control select:focus-visible{outline:2px solid var(--acid);outline-offset:3px}.currency-control select option{background:#f0efe9;color:#20211d}
+@media(max-width:620px){.currency-control{min-width:0;gap:0}.currency-control-label,.currency-control-note{display:none}.currency-control select{width:72px;padding:7px 16px 7px 5px;font-size:7px;background-position:calc(100% - 8px) 50%,calc(100% - 4px) 50%}.store-header{gap:7px}.commerce-header{gap:8px}}

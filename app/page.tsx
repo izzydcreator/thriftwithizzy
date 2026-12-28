@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
-import { categories, formatPrice, Product, sideAsset, frontAsset } from '@/lib/catalog';
+import { categories, Product, sideAsset, frontAsset } from '@/lib/catalog';
+import CurrencySwitcher from '@/components/CurrencySwitcher';
+import { useCurrency } from '@/lib/currency';
 import { cartCount, cartKey, useStore } from '@/lib/store';
 
 const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
@@ -17,11 +19,13 @@ function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: (
           <button className="brand-lockup header-brand-button" onClick={onBack} aria-label="Back to landing">{brand}</button>
         </div>
       : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home">{brand}</Link>}
+    <CurrencySwitcher tone="dark" />
     <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button>
   </header>;
 }
 
 function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
+  const { formatAmount } = useCurrency();
   const cart = useStore((s) => s.cart), products = useStore((s) => s.products), remove = useStore((s) => s.removeFromCart), setBuyNowItem = useStore((s) => s.setBuyNowItem);
   const subtotal = cart.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0);
   return <AnimatePresence>{open && <>
@@ -29,8 +33,8 @@ function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
     <motion.aside className="quick-cart" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 29, stiffness: 260 }}>
       <div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h3>The bag <span>({cartCount(cart)})</span></h3></div><button className="icon-btn" onClick={close} aria-label="Close"><X /></button></div>
       {cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={28} /><h4>Your bag is taking a breather.</h4><p>Find something worth taking home.</p><button className="dark-btn" onClick={close}>Keep browsing</button></div> : <>
-        <div className="quick-cart-lines">{cart.map((line) => { const p = products.find((x) => x.id === line.productId); if (!p) return null; return <div className="quick-line" key={cartKey(line.productId, line.size)}><img src={frontAsset(p)} alt={p.name} /><div className="quick-line-info"><strong>{p.name}</strong><span>Size {line.size} · Qty {line.quantity}</span><b>{formatPrice(p.price * line.quantity)}</b></div><button className="remove-mini" onClick={() => remove(line.productId, line.size)} aria-label={'Remove ' + p.name}><X size={15} /></button></div>; })}</div>
-        <div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout?mode=cart" className="dark-btn" onClick={() => { setBuyNowItem(null); close(); }}>Continue to checkout <ArrowRight size={16} /></Link></div>
+        <div className="quick-cart-lines">{cart.map((line) => { const p = products.find((x) => x.id === line.productId); if (!p) return null; return <div className="quick-line" key={cartKey(line.productId, line.size)}><img src={frontAsset(p)} alt={p.name} /><div className="quick-line-info"><strong>{p.name}</strong><span>Size {line.size} · Qty {line.quantity}</span><b>{formatAmount(p.price * line.quantity)}</b></div><button className="remove-mini" onClick={() => remove(line.productId, line.size)} aria-label={'Remove ' + p.name}><X size={15} /></button></div>; })}</div>
+        <div className="quick-cart-bottom"><div className="subtotal-row"><span>Subtotal</span><strong>{formatAmount(subtotal)}</strong></div><p>Shipping calculated at the next step.</p><Link href="/cart" className="outline-btn" onClick={close}>View bag</Link><Link href="/checkout?mode=cart" className="dark-btn" onClick={() => { setBuyNowItem(null); close(); }}>Continue to checkout <ArrowRight size={16} /></Link></div>
       </>}
     </motion.aside>
   </>}</AnimatePresence>;
@@ -87,11 +91,12 @@ function Landing({ enter }: { enter: () => void }) {
 }
 
 function RackGarment({ product, onClick }: { product: Product; onClick: () => void }) {
+  const { formatAmount } = useCurrency();
   const out = product.stock < 1;
   return <motion.button layout className={'rack-piece' + (out ? ' is-out-of-stock' : '')} onClick={onClick} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 260, damping: 19 }} aria-label={'Inspect ' + product.name + (out ? ', out of stock' : '')}>
     <span className="rack-piece-halo" /><img className="rack-side-art" src={sideAsset(product)} alt="" draggable={false} />
     {out && <span className="rack-out-label">OUT OF STOCK</span>}
-    <span className="rack-piece-price">{formatPrice(product.price)}</span><span className="rack-piece-name">{product.name}</span>
+    <span className="rack-piece-price">{formatAmount(product.price)}</span><span className="rack-piece-name">{product.name}</span>
   </motion.button>;
 }
 
@@ -145,6 +150,7 @@ function EndlessRack({ products, onSelect }: { products: Product[]; onSelect: (p
 }
 
 function ProductModal({ product, onClose, onAdd, onBuy }: { product: Product; onClose: () => void; onAdd: (p: Product, size: string) => void; onBuy: (p: Product, size: string) => void }) {
+  const { formatAmount } = useCurrency();
   const [size, setSize] = useState(product.sizes[0] ?? 'OS');
   const [added, setAdded] = useState(false);
   const out = product.stock < 1;
@@ -160,7 +166,7 @@ function ProductModal({ product, onClose, onAdd, onBuy }: { product: Product; on
     <motion.div className="product-modal-shell" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" initial={{ opacity: 0, y: 22, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .985 }} transition={{ type: 'spring', stiffness: 230, damping: 25 }}>
       <button className="product-modal-close" onClick={onClose} aria-label="Close product"><X size={18} /></button>
       <div className="product-modal-visual"><span className="eyebrow">THE FIND / {categories.find((c) => c.id === product.category)?.title.toUpperCase()}</span><img className="product-modal-image" src={frontAsset(product)} alt={product.name} /><span className="product-modal-image-caption">FRONT VIEW / OBJECT NO. {product.id.toUpperCase()}</span></div>
-      <div className="product-modal-details"><span className="eyebrow">PRE-LOVED. RE-LOVED.</span><h2 id="product-modal-title">{product.name}<span>.</span></h2><div className="product-modal-price">{formatPrice(product.price)} <small>· {product.colour}</small></div>
+      <div className="product-modal-details"><span className="eyebrow">PRE-LOVED. RE-LOVED.</span><h2 id="product-modal-title">{product.name}<span>.</span></h2><div className="product-modal-price">{formatAmount(product.price)} <small>· {product.colour}</small></div>
         {product.badge && <span className="product-modal-tag">{product.badge}</span>}<p className="product-modal-description">{product.description}</p>
         <div className={'product-modal-stock' + (out ? ' out' : '')}><span>AVAILABILITY</span><b>{out ? 'OUT OF STOCK' : product.stock + (product.stock === 1 ? ' PIECE LEFT' : ' PIECES LEFT')}</b></div>
         <div className="product-modal-size-heading"><span>SELECT SIZE</span><small>SIZE / FIT</small></div><div className="product-modal-sizes">{product.sizes.map((s) => <button key={s} onClick={() => setSize(s)} className={s === size ? 'selected' : ''} disabled={out}>{s}</button>)}</div>

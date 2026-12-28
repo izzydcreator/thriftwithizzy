@@ -12,12 +12,10 @@ const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity
 
 function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: () => void; view: 'landing' | 'rack'; onBack: () => void }) {
   const brand = <><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></>;
-  return <header className="store-header">
+  return <header className={'store-header' + (view === 'rack' ? ' store-header-rack' : '')}>
+    {view === 'rack' && <button className="back-landing-link" onClick={onBack} aria-label="Return to homepage"><ArrowLeft size={18} /></button>}
     {view === 'rack'
-      ? <div className="store-header-brand-group">
-          <button className="back-landing-link" onClick={onBack} aria-label="Return to homepage"><ArrowLeft size={14} /><span>HOME</span></button>
-          <button className="brand-lockup header-brand-button" onClick={onBack} aria-label="Back to landing">{brand}</button>
-        </div>
+      ? <button className="brand-lockup header-brand-button header-rack-brand" onClick={onBack} aria-label="Back to landing">{brand}</button>
       : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home">{brand}</Link>}
     <CurrencySwitcher tone="dark" />
     <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button>

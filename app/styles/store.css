@@ -553,3 +553,62 @@
 @media(max-width:620px){
   .lookbook-edits > .lookbook-look + .lookbook-look{margin-top:22px}
 }
+
+
+/* Storefront rack header: four balanced controls with an icon-only home return. */
+.store-header-rack{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto auto;
+  align-items:center;
+  justify-content:initial;
+  gap:clamp(16px,2.2vw,26px);
+}
+.store-header-rack .back-landing-link{
+  display:grid;place-items:center;
+  width:42px;height:42px;min-height:42px;
+  padding:0;border-radius:12px;gap:0;
+}
+.store-header-rack .header-rack-brand{
+  justify-self:start;min-width:0;white-space:nowrap;
+  gap:9px;font-size:clamp(16px,1.8vw,19px);
+}
+.store-header-rack .currency-control{min-width:98px}
+.store-header-rack .cart-trigger{
+  min-width:68px;justify-content:center;
+  padding:10px 15px;gap:9px;
+}
+@media(max-width:620px){
+  .store-header-rack{
+    grid-template-columns:36px minmax(0,1fr) 72px 42px;
+    gap:clamp(8px,2.3vw,12px);
+    padding:0 13px;
+  }
+  .store-header-rack .back-landing-link{
+    width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;
+  }
+  .store-header-rack .header-rack-brand{
+    gap:6px;font-size:clamp(13px,3.7vw,15px);letter-spacing:-.05em;
+  }
+  .store-header-rack .header-rack-brand .brand-mark{
+    width:24px;height:24px;font-size:16px;
+  }
+  .store-header-rack .currency-control{width:72px;min-width:0}
+  .store-header-rack .currency-control select{
+    width:72px;max-width:100%;box-sizing:border-box;
+  }
+  .store-header-rack .cart-trigger{
+    width:42px;min-width:42px;min-height:36px;
+    justify-content:center;padding:7px;gap:5px;border-radius:999px;
+  }
+}
+@media(max-width:360px){
+  .store-header-rack{
+    grid-template-columns:34px minmax(0,1fr) 68px 40px;
+    gap:8px;padding:0 11px;
+  }
+  .store-header-rack .back-landing-link{width:34px;height:34px;min-height:34px}
+  .store-header-rack .header-rack-brand{gap:5px;font-size:13px}
+  .store-header-rack .header-rack-brand .brand-mark{width:22px;height:22px;font-size:15px}
+  .store-header-rack .currency-control,.store-header-rack .currency-control select{width:68px}
+  .store-header-rack .cart-trigger{width:40px;min-width:40px}
+}

@@ -74,13 +74,13 @@ export default function LookbookPage() {
     </header>
     <section className="lookbook-hero">
       <div className="lookbook-hero-top"><span>THRIFTWITHIZZY / STYLE NOTES</span><span>001 — 003 / THE CURRENT EDITS</span></div>
-      <div className="lookbook-hero-copy"><span className="eyebrow">FOUND, NOT FOLLOWED.</span><h1>Good clothes.<br/><em>Better combinations.</em></h1><p>Three ways into the wardrobe. Considered combinations built from pieces already on the rail. Choose your sizes and take the edit home.</p><Link href="/?view=rack" className="lookbook-hero-link">ENTER THE WARDROBE <ArrowUpRight size={15}/></Link></div>
+      <div className="lookbook-hero-copy"><span className="eyebrow">FOUND, NOT FOLLOWED.</span><h1>Good clothes.<br/><em>Better combinations.</em></h1><p>Three ways into the wardrobe. Considered combinations built from pieces already on the rail. Choose your sizes and take the edit home.</p><div className="lookbook-hero-actions"><Link href="/?view=rack" className="lookbook-hero-link">ENTER THE WARDROBE <ArrowUpRight size={15}/></Link><Link href="/build-a-fit" className="lookbook-hero-link">BUILD YOUR OWN FIT <ArrowUpRight size={15}/></Link></div></div>
       <div className="lookbook-hero-mark"><span>THE</span><b>LOOK<br/>BOOK</b><span>THRIFTWITHIZZY / 001</span></div>
       <div className="lookbook-hero-foot"><span>ONE-OFF FINDS</span><span>STYLE THEM YOUR WAY</span></div>
     </section>
     <section className="lookbook-edits"><div className="lookbook-section-heading"><div><span className="eyebrow">THE EDITS / 001</span><h2>Start with a <em>feeling.</em></h2></div><p>Every edit is assembled from current store inventory. Choose your size for each piece, then add the available items together.</p></div>
       {LOOKS.map((look) => <LookCard key={look.id} look={look} items={look.productIds.map((id) => visibleProducts.find((product) => product.id === id)).filter((product): product is Product => Boolean(product))}/>)}
     </section>
-    <footer className="lookbook-footer"><Link href="/" className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13}/></Link></footer>
+    <footer className="lookbook-footer"><Link href="/" className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><div className="lookbook-footer-actions"><Link href="/build-a-fit">BUILD A FIT <ArrowUpRight size={12}/></Link><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13}/></Link></div></footer>
   </main>;
 }

@@ -55,6 +55,7 @@ function ShopFooter({ onBrowse }: { onBrowse: () => void }) {
         <button type="button" onClick={onBrowse}>Browse store <ArrowUpRight size={13} /></button>
         <Link href="/cart">Bag / Cart</Link>
         <Link href="/lookbook">The Lookbook</Link>
+        <Link href="/build-a-fit">Build a Fit</Link>
         <a href={questionsHref}>Size guide / FAQ</a>
       </nav>
       <div className="shop-footer-contact">
@@ -74,7 +75,7 @@ function Landing({ enter }: { enter: () => void }) {
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
     <div className="landing-noise" />
     <div className="landing-content">
-      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><Link href="/lookbook" className="landing-secondary">THE LOOKBOOK <ArrowUpRight size={15}/></Link></div>
+      <div className="landing-copy"><span className="eyebrow light-eyebrow"><i /> NOT NEW. NOT ORDINARY.</span><h1>Good clothes.<br /><em>Second</em> stories.</h1><p>Pre-loved pieces with plenty of life left in them. Come in, take your time, find your next favourite.</p><div className="landing-ctas"><button className="landing-primary" onClick={enter}>Browse the store <ArrowUpRight size={17} /></button><Link href="/lookbook" className="landing-secondary">THE LOOKBOOK <ArrowUpRight size={15}/></Link></div><Link href="/build-a-fit" className="landing-buildfit-link">Or build an outfit from the wardrobe <ArrowUpRight size={12}/></Link>
         <details className="navigation-guide">
           <summary><span>HOW TO NAVIGATE</span><span className="navigation-guide-toggle">4 QUICK TIPS <ArrowRight size={12} /></span></summary>
           <ol className="navigation-guide-list">

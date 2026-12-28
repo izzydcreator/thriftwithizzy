@@ -491,3 +491,75 @@ button:disabled{filter:saturate(.45)}
     flex-basis:40px!important;
   }
 }
+
+
+/* Compact shared footer — contact by icon, with a minimal copyright line. */
+.site-footer{
+  position:relative;
+  z-index:2;
+  width:100%;
+  margin-top:auto;
+  padding:12px clamp(18px,5.4vw,76px);
+  border-top:1px solid var(--brand-line);
+  background:var(--brand-black);
+  color:var(--brand-muted);
+}
+.site-footer-inner{
+  width:100%;
+  max-width:1600px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.site-footer-copyright{
+  color:var(--brand-muted);
+  font:8px/1.4 var(--sans);
+  letter-spacing:.035em;
+}
+.site-footer-socials{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+}
+.site-footer-socials>a,
+.site-footer-instagram{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+  border:1px solid var(--brand-line);
+  border-radius:50%;
+  background:var(--brand-surface);
+  color:var(--brand-copy);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.site-footer-socials>a:hover{
+  background:var(--brand-green);
+  border-color:var(--brand-butter);
+  color:var(--brand-butter);
+  transform:translateY(-1px);
+}
+.site-footer-socials svg{
+  width:15px;
+  height:15px;
+  stroke-width:1.7;
+}
+.site-footer-instagram{
+  color:var(--brand-muted);
+  opacity:.62;
+  cursor:default;
+}
+@media(max-width:420px){
+  .site-footer{padding:10px 16px}
+  .site-footer-inner{gap:12px}
+  .site-footer-copyright{font-size:7px}
+  .site-footer-socials{gap:7px}
+  .site-footer-socials>a,.site-footer-instagram{
+    width:30px;height:30px;flex-basis:30px;
+  }
+  .site-footer-socials svg{width:14px;height:14px}
+}

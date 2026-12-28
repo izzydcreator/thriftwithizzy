@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'luci
 import Link from 'next/link';
 import { categories, Product, sideAsset, frontAsset } from '@/lib/catalog';
 import CurrencySwitcher from '@/components/CurrencySwitcher';
+import SiteFooter from '@/components/SiteFooter';
 import { useCurrency } from '@/lib/currency';
 import { cartCount, cartKey, useStore } from '@/lib/store';
 
@@ -38,36 +39,6 @@ function CartQuickView({ open, close }: { open: boolean; close: () => void }) {
   </>}</AnimatePresence>;
 }
 
-function ShopFooter({ onBrowse }: { onBrowse: () => void }) {
-  const contactEmail = 'hello@thriftwithizzy.com';
-  const contactHref = `mailto:${contactEmail}?subject=ThriftWithIzzy%20enquiry`;
-  const questionsHref = `mailto:${contactEmail}?subject=Sizing%20and%20FAQ%20enquiry`;
-  return <footer className="shop-footer" id="about">
-    <div className="shop-footer-main">
-      <div className="shop-footer-brand">
-        <span className="shop-footer-label">THRIFTWITHIZZY / 001</span>
-        <p>Good clothes deserve<br /><em>another life.</em></p>
-      </div>
-      <nav className="shop-footer-nav" aria-label="Footer links">
-        <span className="shop-footer-label">EXPLORE</span>
-        <button type="button" onClick={onBrowse}>Browse store <ArrowUpRight size={13} /></button>
-        <Link href="/cart">Bag / Cart</Link>
-        <Link href="/lookbook">The Lookbook</Link>
-        <Link href="/build-a-fit">Build a Fit</Link>
-        <a href={questionsHref}>Size guide / FAQ</a>
-      </nav>
-      <div className="shop-footer-contact">
-        <span className="shop-footer-label">NEED A HAND?</span>
-        <a href={contactHref}>Contact us <ArrowUpRight size={14} /></a>
-        <small>{contactEmail}</small>
-      </div>
-    </div>
-    <div className="shop-footer-bottom">
-      <span>© 2026 ThriftWithIzzy. All rights reserved.</span>
-      <span>Made for re-wear. · Scroll less. Discover more.</span>
-    </div>
-  </footer>;
-}
 
 function Landing({ enter }: { enter: () => void }) {
   return <motion.main className="landing" {...fade} transition={{ duration: .7 }}>
@@ -86,7 +57,7 @@ function Landing({ enter }: { enter: () => void }) {
         <span className="landing-footnote">A LITTLE LESS NEW. A LOT MORE YOU.</span></div>
       <div className="landing-visual"><div className="landing-visual-orbit orbit-one" /><div className="landing-visual-orbit orbit-two" /><div className="hero-photo-main"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="Curated clothing and wardrobe pieces" /></div><div className="hero-photo-small"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=88" alt="Editorial fashion styling" /></div><div className="floating-stamp"><span>CURATED</span><b>WITH<br />INTENTION</b><span>VOL. 001 — TWI</span></div><div className="hero-caption"><span>01 — THE COLLECTION</span><span>FOUND, NOT FOLLOWED.</span></div></div>
     </div>
-    <ShopFooter onBrowse={enter} />
+    <SiteFooter />
   </motion.main>;
 }
 
@@ -241,7 +212,7 @@ export default function Home() {
   const buy = (p: Product, size: string) => { setBuyNowItem({ productId: p.id, size, quantity: 1 }); window.location.href = '/checkout?mode=buy-now'; };
   return <main className="store-app">
     <StoreHeader count={count} onCart={() => setCartOpen(true)} view={view} onBack={() => { setFocusedId(null); setView('landing'); }} />
-    {view === 'landing' ? <Landing enter={() => setView('rack')} /> : <><EndlessRack products={products} onSelect={(p) => setFocusedId(p.id)} /><ShopFooter onBrowse={() => { setView('rack'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} /></>}
+    {view === 'landing' ? <Landing enter={() => setView('rack')} /> : <><EndlessRack products={products} onSelect={(p) => setFocusedId(p.id)} /><SiteFooter /></>}
     <AnimatePresence>{focused && <ProductModal key={focused.id} product={focused} onClose={() => setFocusedId(null)} onAdd={(p, size) => addToCart(p.id, size)} onBuy={buy} />}</AnimatePresence>
     <CartQuickView open={cartOpen} close={() => setCartOpen(false)} />
   </main>;

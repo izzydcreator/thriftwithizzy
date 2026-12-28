@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag } from 'lucide-react';
+import SiteFooter from "@/components/SiteFooter";
 import { Product, categories, frontAsset } from '@/lib/catalog';
 import { cartCount, useStore } from '@/lib/store';
 import { useCurrency } from '@/lib/currency';
@@ -81,6 +82,6 @@ export default function LookbookPage() {
     <section className="lookbook-edits"><div className="lookbook-section-heading"><div><span className="eyebrow">THE EDITS / 001</span><h2>Start with a <em>feeling.</em></h2></div><p>Every edit is assembled from current store inventory. Choose your size for each piece, then add the available items together.</p></div>
       {LOOKS.map((look) => <LookCard key={look.id} look={look} items={look.productIds.map((id) => visibleProducts.find((product) => product.id === id)).filter((product): product is Product => Boolean(product))}/>)}
     </section>
-    <footer className="lookbook-footer"><Link href="/" className="brand-lockup"><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><div className="lookbook-footer-actions"><Link href="/build-a-fit">BUILD A FIT <ArrowUpRight size={12}/></Link><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13}/></Link></div></footer>
+    <SiteFooter />
   </main>;
 }

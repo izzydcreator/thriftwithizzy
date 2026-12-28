@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
+import SiteFooter from "@/components/SiteFooter";
 import { CategoryId, Product, frontAsset } from '@/lib/catalog';
 import { cartCount, useStore } from '@/lib/store';
 import { useCurrency } from '@/lib/currency';
@@ -174,7 +175,7 @@ export default function BuildAFitPage() {
           </aside>
         </div>
       </section>
-      <footer className="buildfit-footer"><Link href="/" className="brand-lockup"><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13} /></Link></footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -741,3 +741,11 @@ button:disabled{filter:saturate(.45)}
 /* Shared storefront header: remain available while page content scrolls underneath. */
 .store-header { position: sticky !important; top: 0; z-index: 1000 !important; }
 .store-app, .lookbook-page, .buildfit-page { overflow-x: clip !important; overflow-y: visible !important; }
+
+
+/* Bag and Checkout headers stay available while their page content scrolls. */
+.commerce-header{
+  position:sticky!important;
+  top:0;
+  z-index:1000!important;
+}

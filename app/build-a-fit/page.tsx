@@ -9,7 +9,8 @@ import { useCurrency } from '@/lib/currency';
 import CurrencySwitcher from '@/components/CurrencySwitcher';
 
 type Slot = { id: CategoryId; title: string; eyebrow: string; required: boolean; note: string };
-type Pick = { productId: string; size: string };
+type OutfitSelection = { productId: string; size: string };
+type OutfitSelections = Partial<Record<CategoryId, OutfitSelection>>;
 const SLOTS: Slot[] = [
   { id: 'shirts', title: 'Start with a top', eyebrow: '01 / THE FOUNDATION', required: true, note: 'The piece that sets the tone.' },
   { id: 'pants', title: 'Find your bottom', eyebrow: '02 / THE SILHOUETTE', required: true, note: 'Balance the shape and proportion.' },
@@ -22,7 +23,7 @@ export default function BuildAFitPage() {
   const cart = useStore((state) => state.cart);
   const { formatAmount } = useCurrency();
   const [activeSlot, setActiveSlot] = useState<CategoryId>('shirts');
-  const [picks, setPicks] = useState<Partial<Record<CategoryId, Pick>>>({});
+  const [picks, setPicks] = useState<OutfitSelections>({});
   const [feedback, setFeedback] = useState('');
   const [added, setAdded] = useState(false);
   const visibleProducts = useMemo(() => products.filter((product) => !product.hidden), [products]);

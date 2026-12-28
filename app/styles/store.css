@@ -651,3 +651,60 @@
     width:40px;height:40px;min-width:40px;min-height:40px;
   }
 }
+
+
+/* Shared storefront bag control: identical on landing and wardrobe views. */
+.store-header .cart-trigger{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;height:48px;min-width:48px;min-height:48px;
+  flex:0 0 48px;
+  padding:0;gap:0;overflow:visible;
+  border:1px solid rgba(255,244,190,.34);
+  border-radius:50%;
+  background:rgba(0,65,57,.72);
+  color:#fff4be;
+}
+.store-header .cart-trigger>svg{
+  display:block;width:19px;height:19px;flex:none;
+}
+.store-header .cart-trigger .cart-count-badge{
+  position:absolute!important;
+  top:-7px!important;right:-7px!important;
+  display:grid!important;
+  place-items:center;
+  box-sizing:border-box;
+  min-width:22px;width:auto;height:22px;
+  padding:0 5px;
+  border:2px solid #080b09;
+  border-radius:999px;
+  background:#ffedaa;
+  color:#17231e!important;
+  font-family:var(--sans),Arial,sans-serif!important;
+  font-size:11px!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-align:center;
+  white-space:nowrap;
+  opacity:1!important;
+  visibility:visible!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.28);
+  z-index:5;
+}
+@media(max-width:620px){
+  .store-header .cart-trigger{
+    width:42px;height:42px;min-width:42px;min-height:42px;flex-basis:42px;
+  }
+  .store-header .cart-trigger .cart-count-badge{
+    top:-6px!important;right:-6px!important;
+    min-width:20px;height:20px;font-size:10px!important;
+  }
+}
+@media(max-width:360px){
+  .store-header .cart-trigger{
+    width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px;
+  }
+}

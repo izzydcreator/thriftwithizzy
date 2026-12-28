@@ -18,7 +18,7 @@ function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: (
       ? <button className="brand-lockup header-brand-button header-rack-brand" onClick={onBack} aria-label="Back to landing">{brand}</button>
       : <Link href="/" className="brand-lockup" aria-label="thriftwithizzy home">{brand}</Link>}
     <CurrencySwitcher tone="dark" />
-    <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={19} /><b className="cart-count-badge" aria-hidden="true">{count}</b></button>
+    <button className="cart-trigger" onClick={onCart} aria-label={'Open bag, ' + count + ' items'}><ShoppingBag size={19} /><span className="cart-count-badge" aria-hidden="true" data-count={count}>{count}</span></button>
   </header>;
 }
 

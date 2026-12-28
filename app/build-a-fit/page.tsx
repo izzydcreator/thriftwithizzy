@@ -33,6 +33,7 @@ export default function BuildAFitPage() {
     return product ? [{ slot, product, size: pick.size }] : [];
   });
   const availableTotal = selected.filter((item) => item.product.stock > 0).reduce((sum, item) => sum + item.product.price, 0);
+  const unavailableSelected = selected.filter((item) => item.product.stock < 1).length;
   const currentSlot = SLOTS.find((slot) => slot.id === activeSlot) ?? SLOTS[0];
   const options = visibleProducts.filter((product) => product.category === activeSlot && product.stock > 0);
   const chooseProduct = (product: Product) => {

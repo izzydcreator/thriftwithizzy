@@ -546,3 +546,10 @@
 
 .landing-buildfit-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#a6a99b;font:7px var(--mono);letter-spacing:.07em;text-decoration:none}.landing-buildfit-link:hover{color:var(--acid)}
 @media(max-width:620px){.landing-buildfit-link{margin-top:9px;font-size:6px}}
+
+
+/* Separate the three editorial Lookbook cards as distinct panels. */
+.lookbook-edits > .lookbook-look + .lookbook-look{margin-top:28px}
+@media(max-width:620px){
+  .lookbook-edits > .lookbook-look + .lookbook-look{margin-top:22px}
+}

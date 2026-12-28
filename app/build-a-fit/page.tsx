@@ -105,7 +105,7 @@ export default function BuildAFitPage() {
   return (
     <main className="buildfit-page">
       <header className="store-header buildfit-header">
-        <Link href="/" className="brand-lockup" aria-label="ThriftWithIzzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link>
+        <Link href="/" className="brand-lockup" aria-label="ThriftWithIzzy home"><span>thrift<span className="brand-light">withizzy</span></span></Link>
         <span className="buildfit-header-label">THE OUTFIT STUDIO / 001</span>
         <CurrencySwitcher tone="dark" />
         <Link href="/cart" className="cart-trigger" aria-label={'Open bag, ' + cartCount(cart) + ' items'}><ShoppingBag size={19} /><span className="cart-count-badge" aria-hidden="true" data-count={cartCount(cart)}>{cartCount(cart)}</span></Link>
@@ -174,7 +174,7 @@ export default function BuildAFitPage() {
           </aside>
         </div>
       </section>
-      <footer className="buildfit-footer"><Link href="/" className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13} /></Link></footer>
+      <footer className="buildfit-footer"><Link href="/" className="brand-lockup"><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13} /></Link></footer>
     </main>
   );
 }

@@ -67,7 +67,7 @@ export default function LookbookPage() {
   const visibleProducts = products.filter((product) => !product.hidden);
   return <main className="lookbook-page">
     <header className="store-header lookbook-header">
-      <Link href="/" className="brand-lockup" aria-label="ThriftWithIzzy home"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link>
+      <Link href="/" className="brand-lockup" aria-label="ThriftWithIzzy home"><span>thrift<span className="brand-light">withizzy</span></span></Link>
       <span className="lookbook-header-label">EDITORIAL SERIES / VOL. 001</span>
       <CurrencySwitcher tone="dark"/>
       <Link href="/cart" className="cart-trigger" aria-label={'Open bag, ' + cartCount(cart) + ' items'}><ShoppingBag size={19} /><span className="cart-count-badge" aria-hidden="true" data-count={cartCount(cart)}>{cartCount(cart)}</span></Link>
@@ -81,6 +81,6 @@ export default function LookbookPage() {
     <section className="lookbook-edits"><div className="lookbook-section-heading"><div><span className="eyebrow">THE EDITS / 001</span><h2>Start with a <em>feeling.</em></h2></div><p>Every edit is assembled from current store inventory. Choose your size for each piece, then add the available items together.</p></div>
       {LOOKS.map((look) => <LookCard key={look.id} look={look} items={look.productIds.map((id) => visibleProducts.find((product) => product.id === id)).filter((product): product is Product => Boolean(product))}/>)}
     </section>
-    <footer className="lookbook-footer"><Link href="/" className="brand-lockup"><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><div className="lookbook-footer-actions"><Link href="/build-a-fit">BUILD A FIT <ArrowUpRight size={12}/></Link><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13}/></Link></div></footer>
+    <footer className="lookbook-footer"><Link href="/" className="brand-lockup"><span>thrift<span className="brand-light">withizzy</span></span></Link><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span><div className="lookbook-footer-actions"><Link href="/build-a-fit">BUILD A FIT <ArrowUpRight size={12}/></Link><Link href="/?view=rack">BACK TO THE WARDROBE <ArrowLeft size={13}/></Link></div></footer>
   </main>;
 }

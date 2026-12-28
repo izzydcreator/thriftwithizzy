@@ -11,7 +11,7 @@ import { cartCount, cartKey, useStore } from '@/lib/store';
 const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
 
 function StoreHeader({ count, onCart, view, onBack }: { count: number; onCart: () => void; view: 'landing' | 'rack'; onBack: () => void }) {
-  const brand = <><span className="brand-mark">t.</span><span>thrift<span className="brand-light">withizzy</span></span></>;
+  const brand = <><span>thrift<span className="brand-light">withizzy</span></span></>;
   return <header className={'store-header' + (view === 'rack' ? ' store-header-rack' : '')}>
     {view === 'rack' && <button className="back-landing-link" onClick={onBack} aria-label="Return to homepage"><ArrowLeft size={18} /></button>}
     {view === 'rack'

@@ -107,6 +107,39 @@ function EndlessRack({ products, onSelect }: { products: Product[]; onSelect: (p
   const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const suppressClick = useRef(false);
   const visibleProducts = useMemo(() => products.filter((p) => !p.hidden), [products]);
+  const [activeCategory, setActiveCategory] = useState<string>('shirts');
+  const updateActiveCategory = () => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const marker = container.getBoundingClientRect().left + 32;
+    const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-rack-category]'));
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().left <= marker) current = section;
+      else break;
+    }
+    if (current?.dataset.rackCategory) setActiveCategory(current.dataset.rackCategory);
+  };
+  const scrollToCategory = (categoryId: string) => {
+    const container = scrollRef.current;
+    const target = container?.querySelector<HTMLElement>('[data-rack-category="' + categoryId + '"]');
+    if (!container || !target) return;
+    const nextLeft = container.scrollLeft + target.getBoundingClientRect().left - container.getBoundingClientRect().left - 22;
+    setActiveCategory(categoryId);
+    container.scrollTo({ left: Math.max(0, nextLeft), behavior: 'smooth' });
+  };
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const marker = container.getBoundingClientRect().left + 32;
+    const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-rack-category]'));
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().left <= marker) current = section;
+      else break;
+    }
+    if (current?.dataset.rackCategory) setActiveCategory(current.dataset.rackCategory);
+  }, []);
   const stopDrag = () => {
     if (!drag.current.active) return;
     drag.current.active = false;
@@ -135,12 +168,18 @@ function EndlessRack({ products, onSelect }: { products: Product[]; onSelect: (p
     <div className="rack-concrete-grain" /><div className="rack-wall-mark"><span>THRIFTWITHIZZY</span><i /> <span>CURATED SECONDHAND / 001</span></div>
     <div className="rack-scene-heading"><span className="eyebrow">THE WARDROBE / 20 FINDS</span><h2>Take your <em>time.</em></h2><p>Twenty pieces. One long rail. Find the one that feels like yours.</p></div>
     <div className="rack-scroll-hint"><span>←</span> DRAG OR SWIPE TO BROWSE <span>→</span></div>
-    <div ref={scrollRef} className="rack-scroll" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onWheel={onWheel} onClickCapture={onClickCapture} aria-label="Endless horizontal wardrobe rack">
+    <nav className="rack-category-nav" aria-label="Browse wardrobe categories">
+      {categories.map((category) => <button type="button" key={category.id} className={"rack-category-tab" + (activeCategory === category.id ? " is-active" : "")} onClick={() => scrollToCategory(category.id)} aria-pressed={activeCategory === category.id}>
+        {category.id === 'outerwear' ? 'JACKETS' : category.id === 'pants' ? 'PANTS' : category.title.toUpperCase()}
+      </button>)}
+    </nav>
+    <div ref={scrollRef} className="rack-scroll" onScroll={updateActiveCategory} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onWheel={onWheel} onClickCapture={onClickCapture} aria-label="Endless horizontal wardrobe rack">
       <div className="rack-track"><div className="rack-track-pipe" /><div className="rack-track-lower-pipe" />
         {categories.map((category, categoryIndex) => {
           const sectionProducts = visibleProducts.filter((p) => p.category === category.id);
-          return <section className="rack-category" key={category.id} aria-label={category.title}>
-            <div className="rack-category-heading">{categoryIndex === 0 ? <span className="rack-section-marker">START HERE / {category.title.toUpperCase()}</span> : <span className="rack-transition-marker">ENTERING: {category.title.toUpperCase()} <b>→</b></span>}<small>{String(sectionProducts.length).padStart(2, '0')} PIECES</small></div>
+          const sectionTitle = category.id === 'pants' ? 'PANTS' : category.title.toUpperCase();
+          return <section className="rack-category" key={category.id} aria-label={category.title} data-rack-category={category.id}>
+            <div className="rack-category-heading"><span className={categoryIndex === 0 ? "rack-section-marker" : "rack-transition-marker"}>{String(categoryIndex + 1).padStart(2, '0')} / {sectionTitle}</span><small>{String(sectionProducts.length).padStart(2, '0')} PIECES</small></div>
             <div className="rack-category-pieces">{sectionProducts.length ? sectionProducts.map((p) => <RackGarment key={p.id} product={p} onClick={() => onSelect(p)} />) : <div className="rack-empty-category">No pieces on this section just yet.</div>}</div>
           </section>;
         })}

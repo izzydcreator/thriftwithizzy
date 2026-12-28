@@ -324,7 +324,7 @@
 /* Navigation guide and explicit rack-to-home control. */
 .store-header-brand-group{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);min-width:0}
 .back-landing-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:8px 11px;border:1px solid #ffffff2b;background:#ffffff08;color:#d7d7cd;font:9px var(--mono);letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
-.back-landing-link:hover{background:#ffffff15;border-color:#c4ef6570;color:#c4ef65}
+.back-landing-link:hover{background:#ffffff15;border-color:var(--brand-butter);color:var(--brand-butter)}
 .back-landing-link:focus-visible,.header-brand-button:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
 .navigation-guide{width:min(100%,510px);margin:15px 0 0;padding:8px 13px 0;border:1px solid var(--brand-line);border-radius:14px;background:linear-gradient(135deg,rgba(0,54,49,.42),rgba(8,11,10,.88));color:var(--brand-muted);box-sizing:border-box}
 .navigation-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;cursor:pointer;list-style:none;color:var(--brand-copy);font:600 8px var(--sans);letter-spacing:.13em}

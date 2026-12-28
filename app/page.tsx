@@ -77,7 +77,7 @@ function Landing({ enter }: { enter: () => void }) {
         <details className="navigation-guide">
           <summary><span>HOW TO NAVIGATE</span><span className="navigation-guide-toggle">4 QUICK TIPS <ArrowRight size={12} /></span></summary>
           <ol className="navigation-guide-list">
-            <li><b>01</b><span><strong>Choose a section.</strong> Tap Shirts, Jackets, Pants or Accessories to jump straight there, or swipe the rail to browse.</span></li>
+            <li><b>01</b><span><strong>Choose a section.</strong> Tap Shirts, Jackets, Pants or Accessories to jump straight there, or drag or swipe the rail to browse.</span></li>
             <li><b>02</b><span><strong>Explore a piece.</strong> Tap a garment for its details, choose your size, then add it to Bag or select Buy Now.</span></li>
             <li><b>03</b><span><strong>Build a look.</strong> Browse the Lookbook for curated edits, or use Build a Fit to combine pieces and select sizes.</span></li>
             <li><b>04</b><span><strong>Use your shortcuts.</strong> Tap the thriftwithizzy wordmark to return home. The floating Bag icon shows your item count and opens your bag.</span></li>

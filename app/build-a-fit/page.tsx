@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag, X } from 'lucide-react';
-import { CategoryId, Product, categories, frontAsset } from '@/lib/catalog';
+import { CategoryId, Product, frontAsset } from '@/lib/catalog';
 import { cartCount, useStore } from '@/lib/store';
 import { useCurrency } from '@/lib/currency';
 import CurrencySwitcher from '@/components/CurrencySwitcher';
